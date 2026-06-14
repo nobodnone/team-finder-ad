@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if is_edit %}Редактирование проекта{% else %}Создание проекта{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/create-project.css' %}">
+<link rel="stylesheet" href="{% static 'css/error.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="project-create-page">
+  <div class="page-header">
+    <a href="javascript:history.back()" class="back-link" aria-label="Назад">
+      {% include 'includes/svg/back.html' %}
+    </a>
+    <h1>{% if is_edit %}Редактирование проекта{% else %}Создание проекта{% endif %}</h1>
+  </div>
+  <div class="project-create-container">
+    <form method="post" class="project-create-form">
+        {% csrf_token %}
+
+        <div class="form-field">
+          {{ form.name.label_tag }}
+          {{ form.name }}
+        </div>
+
+        <div class="form-field">
+          {{ form.description.label_tag }}
+          {{ form.description }}
+        </div>
+
+        <div class="form-field">
+          {{ form.github_url.label_tag }}
+          {{ form.github_url }}
+          <small>{{ form.github_url.help_text }}</small>
+        </div>
+
+        <div class="form-field">
+          {{ form.status.label_tag }}
+          {{ form.status }}
+        </div>
+
+        {% if form.errors %}
+          <div class="minimal-errors">
+            {% for field, errors in form.errors.items %}
+              {% for error in errors %}
+              <div class="error-item">
+                  <span class="error-icon">!</span>
+                  <span class="error-text">{{ error }}</span>
+              </div>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="form-actions">
+          <a href="/projects/list/" class="cancel-button">Отмена</a>
+          <button type="submit" class="save-button">{% if is_edit %}Сохранить{% else %}Опубликовать{% endif %}</button>
+        </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
